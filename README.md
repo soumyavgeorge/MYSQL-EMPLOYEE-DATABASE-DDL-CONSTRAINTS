@@ -40,7 +40,7 @@ CREATE TABLE location(location_id INT, location VARCHAR(30));
 CREATE TABLE employees(
     employee_id INT,
     employee_name VARCHAR(50),
-    gender ENUM('M','F'),
+    gender CHAR(1),CHECK(gender IN('M','F')),
     age INT,
     hire_date DATE,
     designation VARCHAR(100),

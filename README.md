@@ -116,7 +116,7 @@ CREATE TABLE location(
 CREATE TABLE employees(
     employee_id INT PRIMARY KEY,
     employee_name VARCHAR(50) NOT NULL,
-    gender ENUM('M','F'),
+    gender CHAR(1),CHECK(gender IN('M','F')),
     age INT CHECK(age >= 18),
     hire_date DATE DEFAULT (CURRENT_DATE),
     designation VARCHAR(100),
@@ -138,7 +138,7 @@ CREATE TABLE employees(
 | `NOT NULL` | department_name, location, employee_name | A value must be provided |
 | `UNIQUE` | department_name, location | Prevents duplicate values |
 | `AUTO_INCREMENT` | location_id | Generates sequential IDs automatically |
-| `ENUM('M','F')` | gender | A data type that limits values to M or F |
+| `CHAR(1) CHECK (gender IN ('M','F'))` | gender | A data type that limits values to M or F |
 | `CHECK` | age | Requires age to be 18 or above |
 | `DEFAULT` | hire_date | Uses the current date if none is given |
 | `FOREIGN KEY` | department_id, location_id | Links employees to departments and location; rejects IDs that do not exist there |
